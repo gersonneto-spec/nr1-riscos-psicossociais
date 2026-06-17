@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NR-1 · Riscos Psicossociais no Trabalho · Marka Engenharia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A2A52; --navy2:#0D3D7A; --prim:#1E5DAB; --strong:#1565C0; --mid:#4A7BC0;
+  --light:#8BB4E0; --ice:#C9DAF2; --soft:#EAF1FA; --white:#FFFFFF;
+  --paper:#F6F9FD; --line:#E2E9F3; --ink:#16243D; --body:#46566C; --gray:#7A879B;
+  --spark:#4D93FF; --green:#1F8A3B; --amber:#C07A14; --red:#C0392B;
+  --disp:"Barlow Condensed",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:#06203f;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,5vw,84px);padding-bottom:clamp(102px,13vh,126px);opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(40px) scale(.99);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+.slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.slide.is-prev{transform:translateX(-40px) scale(.99)}
+
+.stage{background:radial-gradient(1100px 620px at 78% 12%,#15467f 0%,var(--navy2) 38%,var(--navy) 100%);color:var(--white)}
+.stage::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:radial-gradient(120% 100% at 80% 10%,#000 30%,transparent 78%);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 18% 92%,rgba(77,147,255,.12),transparent 60%);pointer-events:none}
+.content{background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);color:var(--ink);justify-content:flex-start;padding-top:clamp(104px,15vh,150px)}
+.content::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(30,93,171,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 40%,#000 100%);opacity:.5;pointer-events:none}
+
+.eyebrow{display:flex;align-items:center;gap:.7rem;font-family:var(--sans);font-weight:600;
+  font-size:clamp(11px,1vw,13px);letter-spacing:.22em;text-transform:uppercase}
+.dotsep{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+.wm{font-family:var(--disp);font-weight:700;letter-spacing:.16em;line-height:.9}
+.wm b{display:block;font-size:clamp(18px,1.9vw,24px)}
+.wm span{display:block;font-size:clamp(8px,.78vw,10px);letter-spacing:.42em;font-weight:600;opacity:.75;margin-top:2px}
+.kicker{font-family:var(--disp);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--prim);font-size:clamp(13px,1.2vw,16px)}
+.stage .kicker{color:var(--light)}
+
+.chead{position:absolute;top:clamp(26px,4vh,46px);left:clamp(28px,5vw,84px);right:clamp(28px,5vw,84px);
+  display:flex;justify-content:space-between;align-items:flex-start}
+.chead .wm{color:var(--prim)}.chead .wm span{color:var(--gray)}
+.snum{font-family:var(--disp);font-weight:700;font-size:clamp(40px,6vw,84px);line-height:.8;color:#dfe9f6}
+.ctitle{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.01em;
+  color:var(--navy2);font-size:clamp(28px,4.2vw,56px);line-height:.98;margin:0 0 .25rem}
+.csub{font-family:var(--sans);color:var(--gray);font-size:clamp(13px,1.25vw,17px);font-weight:500;max-width:66ch}
+.cbody{margin-top:clamp(16px,2.6vh,30px)}
+
+.huge{font-family:var(--disp);font-weight:800;line-height:.92;letter-spacing:.005em}
+.mega{font-size:clamp(56px,11vw,150px)}
+.h1{font-size:clamp(38px,7vw,100px)}
+.h2{font-size:clamp(28px,4.6vw,66px)}
+.lede{font-family:var(--sans);font-weight:400;color:var(--ice);font-size:clamp(15px,1.8vw,24px);max-width:52ch;line-height:1.42}
+
+.grid{display:grid;gap:clamp(10px,1.1vw,16px)}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.5vw,22px);
+  box-shadow:0 10px 30px -18px rgba(20,50,100,.35)}
+.card h4{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--navy2);font-size:clamp(15px,1.4vw,20px)}
+.card p{color:var(--body);font-size:clamp(12px,1.05vw,15px);line-height:1.38;margin-top:.3rem}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  width:clamp(34px,3vw,46px);height:clamp(34px,3vw,46px);background:var(--strong);color:#fff;
+  font-family:var(--disp);font-weight:700;font-size:clamp(17px,1.7vw,24px);flex:none}
+.ico{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--strong);
+  width:clamp(40px,3.4vw,54px);height:clamp(40px,3.4vw,54px);flex:none}
+.ico svg{width:52%;height:52%;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:clamp(10px,1vw,16px)}
+.chip{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid var(--line);border-radius:13px;
+  padding:clamp(8px,.95vw,12px) clamp(10px,1.05vw,15px);font-weight:600;color:var(--ink);font-size:clamp(11px,1vw,14px)}
+.chip .dot{width:32px;height:32px;border-radius:50%;background:var(--mid);display:flex;align-items:center;justify-content:center;flex:none}
+.chip .dot svg{width:50%;height:50%;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chip.dk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+
+.keymsg{display:flex;align-items:center;gap:1rem;background:var(--soft);border:1px solid #d4e2f5;border-radius:16px;
+  padding:clamp(11px,1.2vw,17px) clamp(13px,1.4vw,21px);margin-top:clamp(13px,2vh,24px)}
+.keymsg .ico{background:var(--prim)}
+.keymsg b{color:var(--prim);font-family:var(--disp);letter-spacing:.12em;font-size:clamp(11px,1vw,13px);text-transform:uppercase;margin-right:.5rem}
+.keymsg span{color:var(--ink);font-weight:500;font-size:clamp(13px,1.2vw,16px);line-height:1.3}
+
+[data-anim]{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.is-active [data-anim]{opacity:1;transform:none}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;background:rgba(255,255,255,.08)}
+.prog{height:100%;width:0;background:linear-gradient(90deg,var(--prim),var(--spark));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.hud{position:fixed;z-index:40;bottom:clamp(16px,3vh,30px);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;background:rgba(8,30,60,.5);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 9px}
+.hud.dark-ui{background:rgba(255,255,255,.7);border-color:var(--line)}
+.nbtn{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;
+  display:flex;align-items:center;justify-content:center;transition:.2s}
+.hud.dark-ui .nbtn{background:#eaf1fa;color:var(--prim)}
+.nbtn:hover{background:var(--prim);color:#fff}
+.nbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.count{font-family:var(--disp);font-weight:700;letter-spacing:.06em;color:#fff;font-size:15px;min-width:62px;text-align:center}
+.hud.dark-ui .count{color:var(--navy2)}
+.dots{position:fixed;z-index:40;right:clamp(14px,2vw,26px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.32);cursor:pointer;transition:.25s;display:block}
+.dots.dark-ui i{background:#cdd9ea}
+.dots i.on{background:var(--spark);transform:scale(1.5)}
+.dots.dark-ui i.on{background:var(--prim)}
+.hint{position:absolute;bottom:clamp(26px,7vh,64px);left:clamp(28px,5vw,84px);display:flex;align-items:center;gap:.6rem;
+  color:var(--light);font-size:13px;font-weight:500;letter-spacing:.04em}
+.hint .key{border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:3px 9px;font-family:var(--disp);font-weight:600}
+.fs{position:fixed;z-index:40;top:14px;right:clamp(14px,2vw,26px);width:34px;height:34px;border-radius:9px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center}
+.fs.dark-ui{background:#eaf1fa;color:var(--prim)}
+.fs svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2}
+
+.valuecard{display:flex;gap:clamp(14px,2vw,34px);flex-wrap:wrap;margin-top:clamp(16px,2.6vh,30px)}
+.valuecard .v{flex:1 1 180px;border-left:2px solid var(--spark);padding-left:1rem}
+.valuecard .v b{font-family:var(--disp);font-weight:800;color:#fff;font-size:clamp(24px,3vw,42px);display:block;line-height:1}
+.valuecard .v span{color:var(--ice);font-size:clamp(12px,1.1vw,15px);font-weight:500}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px);align-items:start}
+.panel{border-radius:18px;padding:clamp(16px,1.9vw,28px)}
+.panel.a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.panel.b{background:rgba(77,147,255,.14);border:1px solid rgba(77,147,255,.45)}
+.panel h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:clamp(17px,1.7vw,24px);margin-bottom:.7rem;color:#fff}
+.panel li{list-style:none;display:flex;gap:.7rem;align-items:flex-start;padding:.36rem 0;color:var(--ice);font-size:clamp(13px,1.2vw,17px);line-height:1.32}
+.panel .mk{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.panel.a .mk{background:rgba(255,255,255,.12);color:var(--light)} .panel.b .mk{background:var(--spark);color:#fff}
+.panel .mk svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+.numcard{position:relative;overflow:hidden}
+.numcard .big{position:absolute;right:-6px;top:-20px;font-family:var(--disp);font-weight:800;font-size:clamp(60px,7vw,104px);color:#eef3fb}
+.numcard .lab{position:relative;font-family:var(--disp);font-weight:700;text-transform:uppercase;color:var(--navy2);font-size:clamp(15px,1.5vw,22px)}
+.numcard p{position:relative}
+.numcard .clz{position:relative;display:inline-block;margin-top:.4rem;font-family:var(--disp);font-weight:600;letter-spacing:.06em;
+  font-size:clamp(10px,.9vw,12px);color:var(--prim);background:var(--soft);border:1px solid #d4e2f5;border-radius:7px;padding:2px 8px}
+
+.cycle{display:flex;flex-wrap:wrap;gap:clamp(9px,1vw,15px);align-items:stretch}
+.cstep{flex:1 1 0;min-width:120px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(11px,1.2vw,16px);
+  box-shadow:0 10px 26px -18px rgba(20,50,100,.4);position:relative}
+.cstep .n{position:absolute;top:9px;right:11px;font-family:var(--disp);font-weight:800;color:#e8f0fa;font-size:clamp(24px,2.8vw,38px);line-height:1}
+.cstep .ico{margin-bottom:.5rem;width:38px;height:38px}
+.cstep b{display:block;color:var(--ink);font-size:clamp(11px,1vw,14px);line-height:1.2}
+
+/* timeline */
+.tline{display:flex;gap:0;align-items:stretch;flex-wrap:wrap;margin-top:clamp(14px,2.4vh,26px)}
+.tnode{flex:1 1 0;min-width:150px;position:relative;padding:0 clamp(8px,1vw,14px)}
+.tnode::before{content:"";position:absolute;top:16px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--light),var(--prim));opacity:.5}
+.tnode:first-child::before{left:50%}.tnode:last-child::before{right:50%}
+.tdot{position:relative;width:34px;height:34px;border-radius:50%;background:var(--prim);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:700;margin:0 auto;z-index:1;box-shadow:0 0 0 6px #fff}
+.tnode.crit .tdot{background:var(--red);box-shadow:0 0 0 6px #fff}
+.tnode .tdate{margin-top:.8rem;text-align:center;font-family:var(--disp);font-weight:700;color:var(--navy2);font-size:clamp(13px,1.3vw,18px)}
+.tnode.crit .tdate{color:var(--red)}
+.tnode .ttxt{text-align:center;color:var(--body);font-size:clamp(11px,1vw,14px);line-height:1.3;margin-top:.25rem}
+
+/* matrix */
+.mxwrap{display:flex;gap:clamp(20px,3vw,48px);flex-wrap:wrap;align-items:center}
+.mx{display:grid;grid-template-columns:auto repeat(5,minmax(40px,1fr));gap:6px}
+.mx .hl{font-family:var(--disp);font-weight:700;color:var(--light);display:flex;align-items:center;justify-content:center;font-size:clamp(11px,1vw,14px)}
+.mx .cell{aspect-ratio:1.5;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:800;color:#12243d;font-size:clamp(13px,1.4vw,20px)}
+.mx .axislabel{grid-column:1/-1;text-align:center;color:var(--light);font-size:clamp(10px,.9vw,12px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:.4rem}
+.mxleg{display:flex;flex-direction:column;gap:.55rem;max-width:380px}
+.mxleg .lg{display:flex;align-items:center;gap:.7rem;color:var(--ice);font-size:clamp(12px,1.15vw,16px)}
+.mxleg .sw{width:24px;height:24px;border-radius:6px;flex:none}
+.green{background:#C6E7CC}.amber{background:#FFE08A}.orange{background:#F6C28B}.redm{background:#E8A6A0}
+
+/* minlist */
+.minlist{column-count:2;column-gap:clamp(16px,2vw,30px);margin-top:.4rem}
+.minlist li{list-style:none;display:flex;gap:.6rem;align-items:flex-start;color:var(--body);font-size:clamp(12px,1.05vw,15px);line-height:1.3;padding:.3rem 0;break-inside:avoid}
+.minlist .tk{flex:none;width:18px;height:18px;border-radius:5px;background:var(--soft);color:var(--prim);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:11px;margin-top:1px}
+
+.alert{display:flex;align-items:center;gap:1rem;background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.5);border-radius:16px;
+  padding:clamp(12px,1.3vw,18px) clamp(14px,1.5vw,22px);margin-top:clamp(13px,2vh,24px)}
+.alert .ico{background:var(--red)}
+.alert b{color:var(--red);font-family:var(--disp);letter-spacing:.1em;font-size:clamp(11px,1vw,13px);text-transform:uppercase;margin-right:.5rem}
+.alert span{color:var(--ink);font-weight:500;font-size:clamp(13px,1.25vw,17px);line-height:1.3}
+
+.sign{display:flex;align-items:center;gap:1rem;margin-top:clamp(16px,2.6vh,30px)}
+.sign .ln{height:1px;flex:1;background:rgba(255,255,255,.18)}
+
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(12px,1.5vw,22px);box-shadow:0 10px 30px -18px rgba(20,50,100,.35)}
+.chartcard svg{width:100%;height:auto;display:block;max-height:40vh;margin:0 auto}
+.srcnote{margin-top:.5rem;font-size:clamp(10px,.9vw,12px);color:var(--gray);font-style:italic}
+.statrow{display:flex;gap:clamp(9px,1.2vw,16px);flex-wrap:wrap;margin-top:clamp(10px,1.8vh,18px)}
+.stat{flex:1 1 130px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:clamp(10px,1.1vw,15px)}
+.stat b{font-family:var(--disp);font-weight:800;color:var(--navy2);font-size:clamp(20px,2.3vw,34px);display:block;line-height:1}
+.stat.neg b{color:var(--red)}
+.stat span{color:var(--body);font-size:clamp(11px,1vw,13.5px);line-height:1.25;display:block;margin-top:.25rem}
+.donutwrap{display:flex;gap:clamp(18px,2.6vw,40px);align-items:center;flex-wrap:wrap}
+.donutleg{display:flex;flex-direction:column;gap:.5rem}
+.donutleg .lg{display:flex;align-items:center;gap:.6rem;color:var(--body);font-size:clamp(12px,1.1vw,15px)}
+.donutleg .sw{width:18px;height:18px;border-radius:5px;flex:none}
+
+@media(max-width:880px){
+  .g6{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(2,1fr)} .g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr} .dots{display:none} .minlist{column-count:1}
+  .slide{justify-content:flex-start;padding-top:90px;overflow-y:auto}
+  .chead{position:static;margin-bottom:14px}
+  .tnode::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 9 13 9 13 2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="3" x2="8" y2="6"/><line x1="16" y1="3" x2="16" y2="6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5 3 3 0 0 1-2 5 3 3 0 0 1-5 1"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="17.2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20"/><line x1="6" y1="20" x2="18" y2="20"/><path d="M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><polyline points="14 3 14 7 18 7"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M22 20a6 6 0 0 0-5-5.9"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="20" y1="20" x2="15.5" y2="15.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><polyline points="4 19 9 12 13 15 20 6"/><polyline points="20 11 20 6 15 6"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><polyline points="20 5 20 11 14 11"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a3.5 3.5 0 0 0 4.5 4.5L21 13l-3 3-2.5-2.5A3.5 3.5 0 0 0 11 9z"/><line x1="11" y1="13" x2="5" y2="19"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><line x1="5" y1="21" x2="5" y2="4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><line x1="19" y1="3" x2="19" y2="19"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 3 21 8 12 13 3 8"/><polyline points="3 13 12 18 21 13"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M11 7l1-1a4 4 0 0 1 6 6l-1 1"/><path d="M13 17l-1 1a4 4 0 0 1-6-6l1-1"/></symbol>
+<symbol id="i-fs" viewBox="0 0 24 24"><polyline points="4 9 4 4 9 4"/><polyline points="20 9 20 4 15 4"/><polyline points="4 15 4 20 9 20"/><polyline points="20 15 20 20 15 20"/></symbol>
+</defs></svg>
+
+<div class="deck" id="deck">
+
+<!-- 1 CAPA -->
+<section class="slide stage" data-ui="light">
+  <div class="eyebrow" data-anim style="position:absolute;top:clamp(28px,5vh,52px);left:clamp(28px,5vw,84px)">
+    <span class="wm" style="color:#fff"><b>MARKA</b><span>ENGENHARIA</span></span>
+    <span class="dotsep"></span> Aula técnica <span class="dotsep"></span> Saúde e segurança do trabalho
+  </div>
+  <div class="kicker" data-anim>Norma Regulamentadora nº 1 · GRO / PGR</div>
+  <h1 class="huge mega" data-anim style="margin-top:.05em">NR-1</h1>
+  <div class="huge h2" data-anim style="color:var(--light);letter-spacing:.03em;margin-top:-.1em">FATORES DE RISCO PSICOSSOCIAIS NO TRABALHO</div>
+  <p class="lede" data-anim style="margin-top:1.1rem">Tudo o que mudou, explicado do zero, com base no Guia de Informações (MTE, 2025) e no Manual GRO/PGR (MTE, 2026).</p>
+  <div class="hint"><span class="key">→</span> ou <span class="key">espaço</span> para avançar</div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="slide stage" data-ui="light">
+  <div class="kicker" data-anim>Por que isso virou prioridade</div>
+  <h2 class="huge h1" data-anim style="margin:.2rem 0 .6rem;max-width:16ch">A saúde mental entrou no mapa de riscos.</h2>
+  <p class="lede" data-anim style="max-width:62ch">Dados da OMS e da OIT (2022) mostraram a dimensão do problema. O Brasil seguiu o mesmo caminho ao tornar explícita a obrigação na NR-1.</p>
+  <div class="valuecard" data-anim>
+    <div class="v"><b>12 bi</b><span>dias de trabalho perdidos por ano no mundo (depressão e ansiedade)</span></div>
+    <div class="v"><b>US$ 1 tri</b><span>custo anual à economia global, sobretudo por perda de produtividade</span></div>
+    <div class="v"><b>8,35%</b><span>dos adoecimentos ocupacionais no Brasil (2022) somando os transtornos mentais: 2º lugar</span></div>
+  </div>
+</section>
+
+<!-- DADOS A · CURVA SAUDE MENTAL -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">01</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>Brasil: a curva da saúde mental</h2>
+    <p class="csub" data-anim>Afastamentos por transtornos mentais concedidos pelo INSS. O salto de 2024 é o pano de fundo da nova NR-1.</p>
+    <div class="chartcard" data-anim style="margin-top:clamp(12px,2vh,20px)">
+      <svg viewBox="0 0 720 330" role="img" aria-label="Afastamentos por transtornos mentais por ano">
+        <line x1="60" y1="300" x2="700" y2="300" stroke="#E2E9F3" stroke-width="2"/>
+        <g font-family="Barlow Condensed" font-weight="800" text-anchor="middle">
+          <rect x="90"  y="187" width="100" height="113" rx="6" fill="#4A7BC0"/>
+          <rect x="250" y="253" width="100" height="47"  rx="6" fill="#8BB4E0"/>
+          <rect x="410" y="156" width="100" height="144" rx="6" fill="#1E5DAB"/>
+          <rect x="570" y="60"  width="100" height="240" rx="6" fill="#4D93FF"/>
+          <text x="140" y="176" font-size="22" fill="#0D3D7A">221.721</text>
+          <text x="300" y="242" font-size="22" fill="#0D3D7A">91.607</text>
+          <text x="460" y="145" font-size="22" fill="#0D3D7A">283.471</text>
+          <text x="620" y="49"  font-size="24" fill="#1E5DAB">472.328</text>
+        </g>
+        <g font-family="Barlow Condensed" font-weight="700" text-anchor="middle" font-size="20" fill="#16243D">
+          <text x="140" y="324">2014</text><text x="300" y="324">2020</text>
+          <text x="460" y="324">2023</text><text x="620" y="324">2024</text>
+        </g>
+        <text x="620" y="76" font-family="Barlow Condensed" font-weight="700" font-size="14" fill="#C0392B" text-anchor="middle">RECORDE</text>
+      </svg>
+    </div>
+    <div class="statrow" data-anim>
+      <div class="stat"><b>+68%</b><span>de 2023 para 2024</span></div>
+      <div class="stat"><b>472 mil</b><span>licenças por transtorno mental em 2024</span></div>
+      <div class="stat"><b>64%</b><span>dos afastados são mulheres</span></div>
+      <div class="stat"><b>~3 meses</b><span>de duração média</span></div>
+    </div>
+    <p class="srcnote" data-anim>Fonte: Ministério da Previdência Social / INSS, dados de 2024 (divulgados em mar/2025).</p>
+  </div>
+</section>
+
+<!-- DADOS B · CAUSAS 2024 -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">02</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>As causas dos afastamentos (2024)</h2>
+    <p class="csub" data-anim>Ansiedade e depressão concentram a maior parte das licenças por saúde mental.</p>
+    <div class="chartcard" data-anim style="margin-top:clamp(12px,2vh,20px)">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Principais causas de afastamento por transtorno mental em 2024">
+        <g font-family="Inter" font-size="14" fill="#16243D" text-anchor="end">
+          <text x="196" y="40">Ansiedade</text>
+          <text x="196" y="86">Depressão</text>
+          <text x="196" y="132">Depressão recorrente</text>
+          <text x="196" y="178">Transtorno bipolar</text>
+          <text x="196" y="224">Uso de substâncias</text>
+          <text x="196" y="270">Estresse / adaptação</text>
+        </g>
+        <g>
+          <rect x="210" y="24" width="420" height="26" rx="5" fill="#1E5DAB"/>
+          <rect x="210" y="70" width="337" height="26" rx="5" fill="#1E5DAB"/>
+          <rect x="210" y="116" width="156" height="26" rx="5" fill="#4A7BC0"/>
+          <rect x="210" y="162" width="152" height="26" rx="5" fill="#4A7BC0"/>
+          <rect x="210" y="208" width="64"  height="26" rx="5" fill="#8BB4E0"/>
+          <rect x="210" y="254" width="62"  height="26" rx="5" fill="#8BB4E0"/>
+        </g>
+        <g font-family="Barlow Condensed" font-weight="700" font-size="18" fill="#0D3D7A">
+          <text x="638" y="44">141.414</text>
+          <text x="555" y="90">113.604</text>
+          <text x="374" y="136">52.627</text>
+          <text x="370" y="182">51.314</text>
+          <text x="282" y="228">21.498</text>
+          <text x="280" y="274">20.873</text>
+        </g>
+      </svg>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-brain"/></svg></span><span><b>Leitura</b>Só ansiedade e depressão somam mais de 255 mil afastamentos. O burnout quase não aparece, por dificuldade de diagnóstico, não por ausência.</span></div>
+    <p class="srcnote" data-anim>Fonte: Ministério da Previdência Social / INSS, 2024.</p>
+  </div>
+</section>
+
+<!-- DADOS C · CONSTRUCAO CIVIL -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">03</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>Construção civil: na linha de frente</h2>
+    <p class="csub" data-anim>O Brasil registrou 724.228 acidentes de trabalho em 2024. O nosso setor está entre os que mais acidentam.</p>
+    <div class="donutwrap" data-anim style="margin-top:clamp(10px,2vh,20px)">
+      <div class="chartcard" style="flex:none;padding:clamp(14px,1.6vw,22px)">
+        <svg viewBox="0 0 220 220" width="200" role="img" aria-label="Distribuição dos acidentes de trabalho por tipo">
+          <g transform="rotate(-90 110 110)" fill="none" stroke-width="26">
+            <circle cx="110" cy="110" r="80" stroke="#0D3D7A" stroke-dasharray="373.5 129.2" stroke-dashoffset="0"/>
+            <circle cx="110" cy="110" r="80" stroke="#8BB4E0" stroke-dasharray="123.7 379" stroke-dashoffset="-373.5"/>
+            <circle cx="110" cy="110" r="80" stroke="#C0392B" stroke-dasharray="5 497.7" stroke-dashoffset="-497.2"/>
+          </g>
+          <text x="110" y="104" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="#C0392B">1%</text>
+          <text x="110" y="126" text-anchor="middle" font-family="Inter" font-size="10.5" fill="#46566C">doença ocupacional</text>
+        </svg>
+      </div>
+      <div class="donutleg">
+        <div class="lg"><span class="sw" style="background:#0D3D7A"></span><b style="font-family:var(--disp)">74,3%</b>&nbsp;acidentes típicos</div>
+        <div class="lg"><span class="sw" style="background:#8BB4E0"></span><b style="font-family:var(--disp)">24,6%</b>&nbsp;acidentes de trajeto</div>
+        <div class="lg"><span class="sw" style="background:#C0392B"></span><b style="font-family:var(--disp)">1,0%</b>&nbsp;doenças ocupacionais reconhecidas</div>
+        <div class="statrow" style="margin-top:.6rem">
+          <div class="stat"><b>724.228</b><span>acidentes em 2024</span></div>
+          <div class="stat neg"><b>2,4 mil</b><span>mortes no trabalho em 2024</span></div>
+          <div class="stat"><b>1 / 3,5h</b><span>um óbito a cada 3,5 horas</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-warn"/></svg></span><span><b>Onde entra o psicossocial</b>Só 1% é reconhecido como doença ocupacional. A subnotificação do adoecimento, inclusive mental, é exatamente a lacuna que a NR-1 vem cobrir.</span></div>
+    <p class="srcnote" data-anim>Fonte: Ministério do Trabalho e Emprego e Observatório de SST (SmartLab), dados de 2024. Construção civil entre os setores líderes em acidentes graves e fatais.</p>
+  </div>
+</section>
+
+<!-- 3 VIRADA -->
+<section class="slide stage" data-ui="light">
+  <div class="kicker" data-anim>A virada de chave</div>
+  <h2 class="huge" data-anim style="font-size:clamp(34px,6.6vw,92px);line-height:.96;margin-top:.3rem">Não é um risco novo.</h2>
+  <h2 class="huge" data-anim style="font-size:clamp(34px,6.6vw,92px);line-height:.96;margin-top:.4rem">É uma obrigação agora <span style="color:var(--spark)">explícita.</span></h2>
+  <p class="lede" data-anim style="margin-top:1.2rem;max-width:62ch">A NR-1 sempre exigiu gerenciar <b style="color:#fff">todos</b> os riscos ocupacionais. A Portaria MTE nº 1.419/2024 apenas deixou expresso que os fatores psicossociais entram no Gerenciamento de Riscos Ocupacionais (GRO).</p>
+</section>
+
+<!-- 4 LINHA DO TEMPO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">04</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>A linha do tempo do prazo</h2>
+    <p class="csub" data-anim>O período só orientativo acabou. A data que importa para a Marka é 26/05/2026.</p>
+    <div class="tline" data-anim>
+      <div class="tnode"><div class="tdot"><svg style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-flag"/></svg></div><div class="tdate">27/08/2024</div><div class="ttxt">Portaria 1.419: inclui os psicossociais no GRO (subitem 1.5.3.1.4)</div></div>
+      <div class="tnode"><div class="tdot">2</div><div class="tdate">15/05/2025</div><div class="ttxt">Portaria 765 prorroga a vigência e abre fase educativa</div></div>
+      <div class="tnode"><div class="tdot">3</div><div class="tdate">mar/2026</div><div class="ttxt">CTPP reafirma o prazo, sem novo adiamento</div></div>
+      <div class="tnode crit"><div class="tdot"><svg style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2"><use href="#i-warn"/></svg></div><div class="tdate">26/05/2026</div><div class="ttxt">Fiscalização punitiva: multas pela NR-28 e impacto no FAP</div></div>
+      <div class="tnode"><div class="tdot">+</div><div class="tdate">+90 dias</div><div class="ttxt">Critério de dupla visita: atuação prioritariamente orientativa</div></div>
+    </div>
+    <div class="alert" data-anim><span class="ico"><svg><use href="#i-warn"/></svg></span><span><b>Atenção</b>A multa cresce com o número de empregados. A janela de dupla visita é fôlego para se formalizar, não um prazo novo.</span></div>
+  </div>
+</section>
+
+<!-- 5 PERIGO x RISCO -->
+<section class="slide stage" data-ui="light">
+  <div class="kicker" data-anim>Conceitos que sustentam tudo</div>
+  <h2 class="huge h2" data-anim style="margin:.2rem 0 1rem">Perigo não é a mesma coisa que risco</h2>
+  <div class="split">
+    <div class="panel a" data-anim>
+      <h3>Perigo</h3>
+      <p class="lede" style="font-size:clamp(14px,1.4vw,19px);max-width:none">Qualquer coisa com potencial de causar dano. Existe mesmo sem ninguém exposto.</p>
+      <p style="color:var(--ice);font-size:clamp(12px,1.1vw,15px);margin-top:.8rem;line-height:1.4"><b style="color:#fff">Anexo I da NR-1:</b> elemento ou situação que, isolada ou combinada, tem o potencial de dar origem a lesões ou agravos à saúde.</p>
+    </div>
+    <div class="panel b" data-anim>
+      <h3>Risco</h3>
+      <p class="lede" style="font-size:clamp(14px,1.4vw,19px);max-width:none">A chance de alguém ser prejudicado pelo perigo, somada à gravidade do dano.</p>
+      <p style="color:var(--ice);font-size:clamp(12px,1.1vw,15px);margin-top:.8rem;line-height:1.4"><b style="color:#fff">Combinação:</b> probabilidade de ocorrência × severidade da lesão ou agravo. Sem exposição, não há risco.</p>
+    </div>
+  </div>
+  <p class="lede" data-anim style="margin-top:1.2rem;color:var(--light);max-width:70ch">A imagem do Manual é a onça-pintada: o perigo existe pelo simples fato de a onça existir. O risco só aparece quando há interação entre a pessoa e o perigo.</p>
+</section>
+
+<!-- 6 DEFINICAO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">05</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>O que é fator psicossocial</h2>
+    <p class="csub" data-anim>A palavra-chave está no fim: relacionado <em>ao trabalho</em>.</p>
+    <div class="grid g2" data-anim style="margin-top:clamp(14px,2.5vh,24px);align-items:stretch">
+      <div class="card" style="background:var(--navy2);border-color:var(--navy2)">
+        <div class="kicker" style="color:var(--light)">O que É</div>
+        <p style="color:var(--ice);font-size:clamp(13px,1.3vw,17px);margin-top:.7rem;line-height:1.45">Perigo decorrente de problemas na <b style="color:#fff">concepção, organização e gestão do trabalho</b>, capaz de gerar efeitos psicológicos, físicos e sociais: estresse, esgotamento, depressão, DORT.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">O que NÃO é</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.7rem">
+          <div class="row"><span class="ico" style="background:var(--red);width:34px;height:34px"><svg><use href="#i-ban"/></svg></span><span style="color:var(--body);font-size:clamp(12px,1.1vw,15px)">A vida pessoal do trabalhador fora do trabalho</span></div>
+          <div class="row"><span class="ico" style="background:var(--red);width:34px;height:34px"><svg><use href="#i-ban"/></svg></span><span style="color:var(--body);font-size:clamp(12px,1.1vw,15px)">Avaliar a saúde mental individual de cada pessoa</span></div>
+          <div class="row"><span class="ico" style="background:var(--red);width:34px;height:34px"><svg><use href="#i-ban"/></svg></span><span style="color:var(--body);font-size:clamp(12px,1.1vw,15px)">Exame de aptidão (isso é PCMSO, NR-7, do médico)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-brain"/></svg></span><span><b>Mensagem-chave</b>Avalia-se a condição de trabalho que adoece, não o sintoma da pessoa. O foco é a organização do trabalho.</span></div>
+  </div>
+</section>
+
+<!-- 7 CATALOGO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">06</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>O catálogo de fatores</h2>
+    <p class="csub" data-anim>Lista exemplificativa do Guia. Cada um pode levar a transtorno mental e, em vários casos, a DORT.</p>
+    <div class="grid g4" data-anim style="margin-top:clamp(14px,2.4vh,22px)">
+      <div class="chip"><span class="dot"><svg><use href="#i-warn"/></svg></span>Assédio (qualquer natureza)</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-redo"/></svg></span>Má gestão de mudanças</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-search"/></svg></span>Baixa clareza de papel</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-chart"/></svg></span>Baixas recompensas</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-users"/></svg></span>Falta de suporte</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-gear"/></svg></span>Baixo controle / autonomia</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-scale"/></svg></span>Baixa justiça organizacional</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-bolt"/></svg></span>Eventos traumáticos</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-clock"/></svg></span>Subcarga (demanda baixa)</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-target"/></svg></span>Sobrecarga (demanda alta)</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-x"/></svg></span>Más relações no trabalho</div>
+      <div class="chip"><span class="dot"><svg><use href="#i-eye"/></svg></span>Trabalho isolado</div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-bolt"/></svg></span><span><b>Mensagem-chave</b>A lista é exemplificativa, não exaustiva. Cada empresa identifica os fatores presentes nas suas condições reais de trabalho.</span></div>
+  </div>
+</section>
+
+<!-- 8 TRES MUDANCAS -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">07</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>As três mudanças na NR-1</h2>
+    <p class="csub" data-anim>O que a Portaria 1.419/2024 efetivamente alterou no capítulo 1.5.</p>
+    <div class="grid g3" data-anim style="margin-top:clamp(14px,2.5vh,26px)">
+      <div class="card numcard"><span class="big">1</span><div class="lab">Inclusão expressa</div><p>Os psicossociais entram no GRO ao lado de físico, químico, biológico, acidente e ergonômico.</p><span class="clz">subitem 1.5.3.1.4</span></div>
+      <div class="card numcard"><span class="big">2</span><div class="lab">Integração com a NR-17</div><p>Avaliar os fatores considerando as condições de trabalho da NR-17 (ergonomia).</p><span class="clz">subitem 1.5.3.2.1</span></div>
+      <div class="card numcard"><span class="big">3</span><div class="lab">Probabilidade</div><p>Os psicossociais entram na probabilidade dos fatores ergonômicos: exigência da atividade e eficácia das medidas.</p><span class="clz">subitem 1.5.4.4.5.3</span></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-link"/></svg></span><span><b>Mensagem-chave</b>NR-1 e NR-17 trabalham juntas. Quem entende essa ligação domina o tema na frente do diretor.</span></div>
+  </div>
+</section>
+
+<!-- 9 NR1 + NR17 -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">08</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>NR-17: como se avalia na prática</h2>
+    <p class="csub" data-anim>A NR-17 dá os dois métodos e organiza as condições de trabalho em cinco áreas.</p>
+    <div class="grid g2" data-anim style="margin-top:clamp(14px,2.4vh,24px)">
+      <div class="card"><div class="row"><span class="ico"><svg><use href="#i-clip"/></svg></span><h4>AEP — Avaliação Ergonômica Preliminar</h4></div><p>Abordagem inicial, alinhada ao GRO. Obrigatória para todas as empresas, inclusive as dispensadas de PGR. É o ponto de partida.</p></div>
+      <div class="card"><div class="row"><span class="ico"><svg><use href="#i-search"/></svg></span><h4>AET — Análise Ergonômica do Trabalho</h4></div><p>Análise aprofundada, usada nas situações previstas no item 17.3.2 da NR-17 (quando a AEP indicar necessidade).</p></div>
+    </div>
+    <div class="grid g6" data-anim style="margin-top:clamp(12px,2vh,18px)">
+      <div class="chip" style="justify-content:center;text-align:center"><span style="font-weight:600;color:var(--prim)">Organização do trabalho</span></div>
+      <div class="chip" style="justify-content:center;text-align:center">Levantamento e transporte</div>
+      <div class="chip" style="justify-content:center;text-align:center">Mobiliário</div>
+      <div class="chip" style="justify-content:center;text-align:center">Máquinas e ferramentas</div>
+      <div class="chip" style="justify-content:center;text-align:center">Conforto ambiental</div>
+      <div class="chip" style="justify-content:center;text-align:center;background:var(--soft);border-color:#cdddf2"><span style="color:var(--navy2);font-weight:700">Aqui mora o psicossocial</span></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-bolt"/></svg></span><span><b>Mensagem-chave</b>O fator psicossocial está dentro da "organização do trabalho". A avaliação pode ser qualitativa (item 17.3.1.1).</span></div>
+  </div>
+</section>
+
+<!-- 10 CICLO GRO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">09</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>O ciclo do GRO</h2>
+    <p class="csub" data-anim>As etapas que a organização deve cumprir, em melhoria contínua (PDCA).</p>
+    <div class="cycle" data-anim style="margin-top:clamp(14px,2.5vh,26px)">
+      <div class="cstep"><span class="n">1</span><span class="ico"><svg><use href="#i-ban"/></svg></span><b>Evitar ou eliminar o perigo</b></div>
+      <div class="cstep"><span class="n">2</span><span class="ico"><svg><use href="#i-search"/></svg></span><b>Identificar os perigos</b></div>
+      <div class="cstep"><span class="n">3</span><span class="ico"><svg><use href="#i-scale"/></svg></span><b>Avaliar os riscos</b></div>
+      <div class="cstep"><span class="n">4</span><span class="ico"><svg><use href="#i-layers"/></svg></span><b>Classificar os riscos</b></div>
+      <div class="cstep"><span class="n">5</span><span class="ico"><svg><use href="#i-shield"/></svg></span><b>Adotar medidas de prevenção</b></div>
+      <div class="cstep"><span class="n">6</span><span class="ico"><svg><use href="#i-eye"/></svg></span><b>Acompanhar o controle</b></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-bolt"/></svg></span><span><b>Mensagem-chave</b>É um ciclo, não um documento parado. O trabalhador participa de todas as etapas (subitem 1.5.3.2).</span></div>
+  </div>
+</section>
+
+<!-- 11 MATRIZ -->
+<section class="slide stage" data-ui="light">
+  <div class="kicker" data-anim>O coração da avaliação</div>
+  <h2 class="huge h2" data-anim style="margin:.2rem 0 1rem">Nível de Risco = Severidade × Probabilidade</h2>
+  <div class="mxwrap">
+    <div class="mx" data-anim>
+      <div class="hl"></div><div class="hl">P1</div><div class="hl">P2</div><div class="hl">P3</div><div class="hl">P4</div><div class="hl">P5</div>
+      <div class="hl">S5</div><div class="cell amber">5</div><div class="cell orange">10</div><div class="cell orange">15</div><div class="cell redm">20</div><div class="cell redm">25</div>
+      <div class="hl">S4</div><div class="cell green">4</div><div class="cell amber">8</div><div class="cell orange">12</div><div class="cell orange">16</div><div class="cell redm">20</div>
+      <div class="hl">S3</div><div class="cell green">3</div><div class="cell amber">6</div><div class="cell amber">9</div><div class="cell orange">12</div><div class="cell orange">15</div>
+      <div class="hl">S2</div><div class="cell green">2</div><div class="cell green">4</div><div class="cell amber">6</div><div class="cell amber">8</div><div class="cell orange">10</div>
+      <div class="hl">S1</div><div class="cell green">1</div><div class="cell green">2</div><div class="cell green">3</div><div class="cell green">4</div><div class="cell amber">5</div>
+      <div class="axislabel">Probabilidade →</div>
+    </div>
+    <div class="mxleg" data-anim>
+      <div class="lg"><span class="sw green"></span> 1 a 4 · Baixo · ação de rotina</div>
+      <div class="lg"><span class="sw amber"></span> 5 a 9 · Moderado · programar</div>
+      <div class="lg"><span class="sw orange"></span> 10 a 15 · Alto · prioritária</div>
+      <div class="lg"><span class="sw redm"></span> 16 a 25 · Crítico · imediata</div>
+      <p class="lede" style="font-size:clamp(13px,1.2vw,16px);margin-top:.6rem;color:var(--light)"><b style="color:#fff">Severidade:</b> sempre pelo pior cenário (subitem 1.5.4.4.4.1). <b style="color:#fff">Probabilidade:</b> exigência da atividade + eficácia das medidas. Descumprir uma NR específica joga a probabilidade para o grau máximo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 DOCUMENTACAO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">10</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>A documentação que prova tudo</h2>
+    <p class="csub" data-anim>Dois documentos sustentam a gestão: o inventário registra, o plano de ação resolve.</p>
+    <div class="grid g2" data-anim style="margin-top:clamp(12px,2.2vh,22px);align-items:start">
+      <div class="card">
+        <div class="row"><span class="ico"><svg><use href="#i-doc"/></svg></span><h4>Inventário de Riscos</h4></div>
+        <span class="clz" style="margin:.5rem 0">subitem 1.5.7.3.2 · conteúdo mínimo</span>
+        <ul class="minlist">
+          <li><span class="tk">a</span>Processos e ambientes</li>
+          <li><span class="tk">b</span>Atividades</li>
+          <li><span class="tk">c</span>Perigos e fontes</li>
+          <li><span class="tk">d</span>Possíveis agravos</li>
+          <li><span class="tk">e</span>Grupos expostos</li>
+          <li><span class="tk">f</span>Medidas implementadas</li>
+          <li><span class="tk">g</span>Caracterização da exposição</li>
+          <li><span class="tk">i</span>Avaliação e classificação</li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--navy2);border-color:var(--navy2)">
+        <div class="row"><span class="ico" style="background:var(--prim)"><svg><use href="#i-clip"/></svg></span><h4 style="color:#fff">Plano de Ação</h4></div>
+        <span class="clz" style="margin:.5rem 0;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--light)">subitem 1.5.5.2</span>
+        <p style="color:var(--ice);font-size:clamp(12px,1.15vw,15px);line-height:1.45">Para cada risco priorizado: medida de prevenção, <b style="color:#fff">responsável, prazo, forma de acompanhamento e aferição de resultado</b> (subitem 1.5.5.2.2). Prioridade: eliminar o perigo, depois mudar a organização do trabalho, por último medidas comportamentais.</p>
+      </div>
+    </div>
+    <div class="alert" data-anim><span class="ico"><svg><use href="#i-eye"/></svg></span><span><b>O que o fiscal quer ver</b>O plano de ação para mitigar os riscos do inventário, não uma palestra de Setembro Amarelo.</span></div>
+  </div>
+</section>
+
+<!-- 13 PASSOS PRELIMINARES -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">11</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>Como começar: 4 passos</h2>
+    <p class="csub" data-anim>Antes de avaliar, a organização se prepara. Planejamento e preparação são a chave do sucesso.</p>
+    <div class="grid g4" data-anim style="margin-top:clamp(14px,2.5vh,26px)">
+      <div class="card numcard"><span class="big">1</span><div class="lab">Ajuda especializada</div><p>Verificar se precisa de apoio técnico. Escutar a CIPA e as representações.</p></div>
+      <div class="card numcard"><span class="big">2</span><div class="lab">Envolver as partes</div><p>SESMT, alta administração, líderes, supervisores e todos os trabalhadores.</p></div>
+      <div class="card numcard"><span class="big">3</span><div class="lab">Atribuir responsáveis</div><p>Definir quem conduz cada etapa do processo.</p></div>
+      <div class="card numcard"><span class="big">4</span><div class="lab">Comunicar</div><p>Conversar com a equipe, explicar objetivos e garantir adesão.</p></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-users"/></svg></span><span><b>Mensagem-chave</b>Se usar questionário, garanta anonimato e ambiente de confiança. Sem isso, o trabalhador não traz a questão real.</span></div>
+  </div>
+</section>
+
+<!-- 14 EXEMPLO PRATICO -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">12</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>Exemplo prático: sobrecarga</h2>
+    <p class="csub" data-anim>O caso do Guia, do perigo identificado às medidas. Esse é o raciocínio que se repete em qualquer fator.</p>
+    <div class="grid g3" data-anim style="margin-top:clamp(14px,2.5vh,24px)">
+      <div class="card"><div class="kicker">1 · Identificar</div><p style="margin-top:.5rem">Equipes com carga elevada, horas extras frequentes e intervalos ignorados. Perigo: <b>excesso de demanda (sobrecarga)</b>.</p></div>
+      <div class="card"><div class="kicker">2 · Avaliar</div><p style="margin-top:.5rem">Possíveis agravos: estresse, esgotamento, depressão, doenças cardiovasculares. Nenhuma medida existente. Registrar no inventário.</p></div>
+      <div class="card"><div class="kicker">3 · Agir</div><p style="margin-top:.5rem">Priorização de tarefas, autonomia e flexibilização, mais trabalhadores, pausas regulares e qualificação continuada.</p></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-target"/></svg></span><span><b>Mensagem-chave</b>Prefira medidas que mudam a organização do trabalho. Medidas comportamentais ou individuais são a última opção.</span></div>
+  </div>
+</section>
+
+<!-- 15 APLICACAO TFPM -->
+<section class="slide stage" data-ui="light">
+  <div class="kicker" data-anim>Trazendo para o nosso contexto</div>
+  <h2 class="huge h2" data-anim style="margin:.2rem 0 1rem;max-width:20ch">Onde isso aparece na nossa obra</h2>
+  <div class="grid g3" data-anim style="gap:clamp(8px,1vw,14px)">
+    <div class="chip dk"><span class="dot"><svg><use href="#i-target"/></svg></span>Sobrecarga por prazo contratual</div>
+    <div class="chip dk"><span class="dot"><svg><use href="#i-clock"/></svg></span>Jornada e horas extras em picos</div>
+    <div class="chip dk"><span class="dot"><svg><use href="#i-search"/></svg></span>Clareza de papel na hierarquia de campo</div>
+    <div class="chip dk"><span class="dot"><svg><use href="#i-warn"/></svg></span>Assédio na cobrança de produção</div>
+    <div class="chip dk"><span class="dot"><svg><use href="#i-redo"/></svg></span>Mudança de escopo não formalizada</div>
+    <div class="chip dk"><span class="dot"><svg><use href="#i-shield"/></svg></span>Conforto térmico e fadiga</div>
+  </div>
+  <p class="lede" data-anim style="margin-top:1.3rem;color:var(--light);max-width:72ch">Os dados que já temos (absenteísmo, afastamentos por CID, jornada) viram <b style="color:#fff">insumo direto da AEP</b>. O inventário psicossocial conecta o que vivemos no campo ao que a NR-1 exige documentar.</p>
+</section>
+
+<!-- 16 GUIA x MANUAL -->
+<section class="slide content" data-ui="dark">
+  <div class="chead"><span class="wm"><b>MARKA</b><span>ENGENHARIA</span></span><span class="snum">13</span></div>
+  <div class="cbody">
+    <h2 class="ctitle" data-anim>Os dois documentos do MTE</h2>
+    <p class="csub" data-anim>Saber citar cada um pelo nome e portaria certa é o que faz soar preciso.</p>
+    <div class="grid g2" data-anim style="margin-top:clamp(14px,2.5vh,26px);align-items:stretch">
+      <div class="card"><div class="row"><span class="ico"><svg><use href="#i-book"/></svg></span><h4>Guia de Informações (2025)</h4></div><p>18 páginas. Foco exclusivo nos fatores psicossociais. Lista de perigos, passos preliminares e um exemplo prático. É a leitura rápida.</p></div>
+      <div class="card"><div class="row"><span class="ico"><svg><use href="#i-layers"/></svg></span><h4>Manual GRO/PGR (2026)</h4></div><p>140 páginas. Referência completa do capítulo 1.5: conceitos, critérios de severidade e probabilidade, modelos de inventário e plano de ação e cinco exemplos resolvidos.</p></div>
+    </div>
+    <div class="keymsg" data-anim><span class="ico"><svg><use href="#i-bolt"/></svg></span><span><b>Mensagem-chave</b>O Guia explica o tema; o Manual operacionaliza o GRO inteiro. Os dois nascem da Portaria MTE nº 1.419/2024.</span></div>
+  </div>
+</section>
+
+<!-- 17 ENCERRAMENTO -->
+<section class="slide stage" data-ui="light">
+  <div class="eyebrow" data-anim style="position:absolute;top:clamp(28px,5vh,52px);left:clamp(28px,5vw,84px)">
+    <span class="wm" style="color:#fff"><b>MARKA</b><span>ENGENHARIA</span></span>
+    <span class="dotsep"></span> Síntese
+  </div>
+  <h2 class="huge h2" data-anim style="margin-top:.4rem;max-width:22ch">Identificar, avaliar, controlar, documentar e acompanhar.</h2>
+  <p class="lede" data-anim style="margin-top:1rem;max-width:62ch">O mesmo ciclo de qualquer risco, aplicado agora à <b style="color:var(--spark)">organização do trabalho</b>. Quem domina isso transforma uma obrigação em prova de gestão.</p>
+  <div class="valuecard" data-anim>
+    <div class="v"><b>Ativo</b><span>fiscalização punitiva desde 26/05/2026</span></div>
+    <div class="v"><b>Defesa</b><span>PGR atualizado é prova de diligência</span></div>
+    <div class="v"><b>Foco</b><span>condições de trabalho, não a pessoa</span></div>
+  </div>
+  <div class="sign" data-anim>
+    <span style="font-family:var(--disp);font-weight:700;color:#fff;font-size:clamp(16px,1.7vw,23px);letter-spacing:.03em">Da norma ao campo: prevenir antes que vire afastamento.</span>
+    <span class="ln"></span>
+  </div>
+  <p data-anim style="margin-top:.9rem;color:var(--light);font-size:clamp(13px,1.2vw,16px)"><b style="color:#fff">Gerson Salomão Neto</b> · Coordenador de Obras · Marka Engenharia Ltda</p>
+</section>
+
+</div>
+
+<div class="topbar"><div class="prog" id="prog"></div></div>
+<button class="fs" id="fsBtn" title="Tela cheia (F)"><svg><use href="#i-fs"/></svg></button>
+<div class="dots" id="dots"></div>
+<div class="hud" id="hud">
+  <button class="nbtn" id="prevBtn" aria-label="Anterior"><svg><use href="#i-prev"/></svg></button>
+  <span class="count" id="count">01 / 20</span>
+  <button class="nbtn" id="nextBtn" aria-label="Próximo"><svg><use href="#i-next"/></svg></button>
+</div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+  let cur=0;
+  const prog=document.getElementById('prog'),count=document.getElementById('count'),
+        hud=document.getElementById('hud'),dotsWrap=document.getElementById('dots'),
+        fsBtn=document.getElementById('fsBtn');
+  slides.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dotsWrap.appendChild(d);});
+  const dots=[...dotsWrap.children];
+  const pad=n=>String(n).padStart(2,'0');
+  function applyUI(){
+    const dark=slides[cur].dataset.ui==='dark';
+    hud.classList.toggle('dark-ui',dark);
+    dotsWrap.classList.toggle('dark-ui',dark);
+    fsBtn.classList.toggle('dark-ui',dark);
+  }
+  function render(){
+    slides.forEach((s,i)=>{
+      s.classList.toggle('is-active',i===cur);
+      s.classList.toggle('is-prev',i<cur);
+      if(i!==cur){s.querySelectorAll('[data-anim]').forEach(e=>e.style.transitionDelay='');}
+    });
+    slides[cur].querySelectorAll('[data-anim]').forEach((e,i)=>{e.style.transitionDelay=(0.07*i+0.08)+'s';});
+    prog.style.width=((cur)/(total-1)*100)+'%';
+    count.textContent=pad(cur+1)+' / '+pad(total);
+    dots.forEach((d,i)=>d.classList.toggle('on',i===cur));
+    applyUI();
+  }
+  function go(i){if(i<0||i>total-1||i===cur)return;cur=i;render();}
+  function next(){go(Math.min(cur+1,total-1));}
+  function prev(){go(Math.max(cur-1,0));}
+  document.getElementById('nextBtn').onclick=next;
+  document.getElementById('prevBtn').onclick=prev;
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}
+    else if(e.key==='Home'){go(0);}else if(e.key==='End'){go(total-1);}
+    else if(e.key.toLowerCase()==='f'){toggleFs();}
+  });
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(e.target.closest('a,button'))return;
+    const x=e.clientX,w=window.innerWidth;
+    if(x>w*0.62)next();else if(x<w*0.38)prev();
+  });
+  let sx=0,sy=0;
+  addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}},{passive:true});
+  function toggleFs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
+  fsBtn.onclick=toggleFs;
+  render();
+})();
+</script>
+</body>
+</html>
